@@ -182,7 +182,25 @@ Essa validação verifica a lógica, e **não** confirma a compilação para ATm
 
 ## 12. Uso de inteligência artificial
 
-O ChatGPT (OpenAI) foi utilizado na análise do enunciado, elaboração do prompt, proposição do tema, especificação, elaboração do firmware, montagem do arquivo de circuito, documentação, testes locais com mocks, revisão e preparação do roteiro de apresentação. O estudante deverá revisar o material, executar os testes no Wokwi, compreender o código e registrar as modificações e validações que efetivamente realizar. Não se atribuem ao estudante testes ou alterações ainda não executados. Atualize esta seção com as atividades reais antes da entrega.
+Foi utilizada inteligência artificial (ChatGPT, OpenAI) para auxiliar no desenvolvimento do projeto Sistema de Controle Automático de Iluminação com Bloqueio de Emergência, na estruturação do firmware em C/C++, na implementação da máquina de estados, na integração dos sensores e atuadores, no tratamento de interrupções, na comunicação I2C e serial, no planejamento dos testes e na elaboração da documentação técnica. O projeto foi desenvolvido para simulação no Wokwi, utilizando Arduino Uno R3 com o microcontrolador ATmega328P. Cabe ao autor revisar, compreender, interpretar, ajustar, executar, testar e validar o funcionamento do sistema, assumindo integralmente a responsabilidade pelo código, circuito, documentação e demais materiais apresentados.
+
+## 13. Histórico de desenvolvimento
+
+O enunciado exige **histórico de commits feito ao longo do período**, não apenas um commit final, porém não me atentei a esse quesito, pois fiz o projeto em meu Visual Studio e so fui adicionar ao meu github no dia 3011/2026. Com isso criei os commits no Github com as datas e alterações feitas nos respectivos dias, estão descritos nas descrições de cada commit. Segue os aqui tambem o historico:
+
+### - Arquivo sketch.ino:
+1. `Esboço inicial para controle automático de iluminação. -> `23/11/2026`.`
+2. `Gerenciamento de estado e funcionalidade de LCD. -> `28/11/2026`.`
+
+### - Arquivo README.md:
+1. `Adicionando o README: Adicionando um arquivo README com detalhes e instruções do projeto. -> `30/11/2026`.`
+2. `Atualização README-> `01/12/2026`.`
+
+### - Arquivo diagram.json:
+1. `Configuração inicial do diagrama de circuito. -> `28/11/2026`.`
+
+### - Gravação do Vídeo:
+1. `Gravação do Vídeo. -> `29/11/2026`.`
 
 ## 14. Referências técnicas consultadas
 
