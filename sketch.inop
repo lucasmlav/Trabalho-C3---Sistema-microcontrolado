@@ -1,0 +1,84 @@
+#include <Arduino.h>
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+
+// C3 - controle automatico de iluminacao (Arduino Uno R3).
+const uint8_t PIN_LDR = A0;
+const uint8_t PIN_EMERGENCIA = 2; // INT0, borda de descida
+const uint8_t PIN_RESET = 3;
+const uint8_t PIN_AUTO = 4;
+const uint8_t PIN_ALERTA = 8;
+const uint8_t PIN_LUZ = 9; // PWM
+const uint32_t TEMPO_DEBOUNCE = 30;
+const uint32_t PERIODO_ADC = 50;
+const uint32_t PERIODO_LCD = 200;
+const int HISTERESE = 30;
+const int LIMIAR_MIN = 100, LIMIAR_MAX = 900;
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+enum Estado { DESLIGADO, MONITORANDO, ILUMINANDO, BLOQUEADO };
+Estado estado = DESLIGADO;
+int adc = 0, limiar = 500;
+uint8_t pwm = 0;
+volatile bool eventoEmergencia = false;
+uint32_t ultimoADC = 0, ultimoLCD = 0;
+
+// Debounce por tempo: retorna true somente na transicao estavel para LOW.
+struct Entrada {
+  uint8_t pino;
+  bool bruto, estavel;
+  uint32_t mudou;
+  explicit Entrada(uint8_t p) : pino(p), bruto(false), estavel(false), mudou(0) {}
+  void iniciar(uint32_t agora) {
+    pinMode(pino, INPUT_PULLUP);
+    bruto = estavel = (digitalRead(pino) == LOW);
+    mudou = agora;
+  }
+  bool atualizar(uint32_t agora) {
+    bool leitura = (digitalRead(pino) == LOW);
+    if (leitura != bruto) { bruto = leitura; mudou = agora; }
+    if (bruto != estavel && uint32_t(agora - mudou) >= TEMPO_DEBOUNCE) {
+      estavel = bruto;
+      return estavel;
+    }
+    return false;
+  }
+};
+Entrada chaveAuto(PIN_AUTO), botaoReset(PIN_RESET), botaoEmergencia(PIN_EMERGENCIA);
+
+// Buffers fixos: sem String dinamica, espera de linha ou timeout bloqueante.
+char rx[32], tx[96];
+uint8_t rxLen = 0, txPos = 0;
+bool rxExcedido = false;
+char anterior0[17] = "", anterior1[17] = "";
+
+void isrEmergencia() { eventoEmergencia = true; }
+
+bool consumirEmergencia() {
+  // Secao critica curta: leitura + limpeza do flag sem perder evento entre elas.
+  noInterrupts();
+  bool ocorreu = eventoEmergencia;
+  eventoEmergencia = false;
+  interrupts();
+  return ocorreu;
+}
+
+const char* nomeEstado() {
+  switch (estado) {
+    case DESLIGADO: return "DESLIGADO";
+    case MONITORANDO: return "MONITORANDO";
+    case ILUMINANDO: return "ILUMINANDO";
+    case BLOQUEADO: return "BLOQUEADO";
+  }
+  return "INVALIDO";
+}
+
+void lerADC(uint32_t agora) {
+  if (uint32_t(agora - ultimoADC) >= PERIODO_ADC) {
+    ultimoADC = agora;
+    adc = analogRead(PIN_LDR); // 0..1023; valor maior indica menos luz
+  }
+}
