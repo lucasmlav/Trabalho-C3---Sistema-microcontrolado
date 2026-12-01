@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "author": "Trabalho C3",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 90,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -135,
+      "left": 10,
+      "attrs": {
+        "pins": "i2c",
+        "i2cAddress": "0x27"
+      }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": -125,
+      "left": 310,
+      "attrs": {
+        "lux": "500"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "auto",
+      "top": 20,
+      "left": 350,
+      "attrs": {
+        "value": ""
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "emerg",
+      "top": 115,
+      "left": 355,
+      "attrs": {
+        "color": "red",
+        "label": "EMERG"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "reset",
+      "top": 205,
+      "left": 355,
+      "attrs": {
+        "color": "green",
+        "label": "RESET"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "luz",
+      "top": -15,
+      "left": -110,
+      "attrs": {
+        "color": "white",
+        "label": "LUZ"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "alerta",
+      "top": 100,
+      "left": -110,
+      "attrs": {
+        "color": "red",
+        "label": "ALERTA"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 30,
+      "left": -110,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 145,
+      "left": -110,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "ldr:AO",
+      "uno:A0",
+      "orange",
+      []
+    ],
+    [
+      "ldr:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "ldr:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "auto:2",
+      "uno:4",
+      "blue",
+      []
+    ],
+    [
+      "auto:3",
+      "uno:GND.3",
+      "black",
+      []
+    ],
+    [
+      "emerg:1.l",
+      "uno:2",
+      "purple",
+      []
+    ],
+    [
+      "emerg:2.l",
+      "uno:GND.3",
+      "black",
+      []
+    ],
+    [
+      "reset:1.l",
+      "uno:3",
+      "green",
+      []
+    ],
+    [
+      "reset:2.l",
+      "uno:GND.3",
+      "black",
+      []
+    ],
+    [
+      "uno:9",
+      "r1:1",
+      "orange",
+      []
+    ],
+    [
+      "r1:2",
+      "luz:A",
+      "orange",
+      []
+    ],
+    [
+      "luz:C",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "uno:8",
+      "r2:1",
+      "red",
+      []
+    ],
+    [
+      "r2:2",
+      "alerta:A",
+      "red",
+      []
+    ],
+    [
+      "alerta:C",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "lcd:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "lcd:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "lcd:SDA",
+      "uno:A4",
+      "green",
+      []
+    ],
+    [
+      "lcd:SCL",
+      "uno:A5",
+      "blue",
+      []
+    ]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  },
+  "dependencies": {}
+}
