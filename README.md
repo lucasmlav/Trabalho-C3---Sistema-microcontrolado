@@ -2,7 +2,7 @@
 
 **Trabalho C3 — Microprocessadores e Microcontroladores — 2026/2**  
 **Professor:** Prof. D.Sc. Eng. Otávio Lube dos Santos  
-**Autor:** [preencher com o nome do estudante]  
+**Autor:** Lucas Machado Lavinas 
 **Prazo:** 07/12/2026, às 23h59.
 
 > Tema proposto para comunicação ao professor antes de iniciar o desenvolvimento acadêmico. O firmware e o circuito foram preparados; as verificações locais com periféricos simulados por software foram aprovadas. A compilação para AVR e a execução no Wokwi ainda precisam ser realizadas. 
